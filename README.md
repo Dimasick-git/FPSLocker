@@ -4,7 +4,7 @@
 
 Распакуйте `FPSLocker.zip` в корень SD-карты. Настройки игр и патчи хранятся в `/SaltySD/plugins/FPSLocker/`. В релизе один ZIP. Сборка проверяет патчи AArch32 и AArch64 через исходный валидатор. Синхронизация с оригиналом запускается вручную.
 
-Авторы: [masagrator/FPSLocker](https://github.com/masagrator/FPSLocker), [libryazhahand](https://github.com/Dimasick-git/libryazhahand), Dimasick-git. Ниже сохранены инструкции оригинала и список проверенных игр.
+Авторы: [masagrator/FPSLocker](https://github.com/masagrator/FPSLocker), [libryazhahand](https://github.com/Dimasick-git/libryazhahand-deko), Dimasick-git. Ниже сохранены инструкции оригинала и список проверенных игр.
 
 ---
 
