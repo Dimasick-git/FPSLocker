@@ -1,0 +1,39 @@
+# Author: Dimasick-git
+#
+# Раз в 6 часов: libs/libryazhahand -> вершина libryazhahand-deko, проверочная сборка (как в build.yml, без упаковки),
+# ветка deko-sync и issue «ждёт проверки». В main не пушит — вливает пушер после прогона на консоли.
+# Логика общая для всех оверлеев: Dimasick-git/libryazhahand-deko/.github/workflows/bump-consumer.yml
+name: deko-sync
+
+on:
+  schedule:
+    - cron: '25 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force-build:
+        description: Собрать, даже если deko не менялась
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: deko-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    uses: Dimasick-git/libryazhahand-deko/.github/workflows/bump-consumer.yml@main
+    with:
+      submodule-path: libs/libryazhahand
+      image: devkitpro/devkita64:latest
+      force-build: ${{ inputs.force-build == true }}
+      build: |
+        git clone https://github.com/switchbrew/libnx.git "$RUNNER_TEMP/libnx"
+        git -C "$RUNNER_TEMP/libnx" checkout --detach feebd026ca0f5dcc2119f46ad8e0d16ad3dd4973
+        make -C "$RUNNER_TEMP/libnx" -j"$(nproc)"
+        make -C "$RUNNER_TEMP/libnx" install
+        make -j"$(nproc)"
+        python3 -c "from pathlib import Path; d = Path('FPSLocker.ovl').read_bytes(); assert d[16:20] == b'NRO0' and d[-4:] == b'RYZH', 'bad FPSLocker.ovl'"
