@@ -1,32 +1,31 @@
 # FPSLocker 3.5.1
 
-Форк Ряженки: изменения оригинала 3.5.0, новая libryazhahand, компактный интерфейс и libnx с API HOS 23. Нужен SaltyNX 2.1.0+; рекомендуется 2.1.1 с исправлениями сбоев.
+Форк Ryazhenka на основе FPSLocker 3.5.0. В этой версии используются libryazhahand-deko, компактный интерфейс и libnx с API HOS 23. Требуется [SaltyNX 2.1.0 или новее](https://github.com/masagrator/SaltyNX/releases); рекомендуется версия 2.1.1.
 
-Распакуйте `FPSLocker.zip` в корень SD-карты. Настройки игр и патчи хранятся в `/SaltySD/plugins/FPSLocker/`. В релизе один ZIP. Сборка проверяет патчи AArch32 и AArch64 через исходный валидатор. Синхронизация с оригиналом запускается вручную.
+Скачайте [FPSLocker.zip со страницы релизов](https://github.com/Dimasick-git/FPSLocker/releases/latest) и распакуйте его в корень SD-карты. Оверлей устанавливается в `switch/.overlays/FPSLocker.ovl`; настройки игр и патчи хранятся в `/SaltySD/plugins/FPSLocker/`. Для эффекта живого размытия нужны Ryzhand 2.5.2 и nx-ovlloader 2.0.3-deko3d. После установки загрузчика полностью перезагрузите консоль.
 
-Авторы: [masagrator/FPSLocker](https://github.com/masagrator/FPSLocker), [libryazhahand](https://github.com/Dimasick-git/libryazhahand-deko), Dimasick-git. Ниже сохранены инструкции оригинала и список проверенных игр.
+Авторы: [masagrator/FPSLocker](https://github.com/masagrator/FPSLocker), [libryazhahand-deko](https://github.com/Dimasick-git/libryazhahand-deko) и Dimasick-git. Ниже приведены инструкции по использованию FPSLocker и список протестированных игр.
 
 ---
 
 # FPSLocker
 
-An overlay that, with SaltyNX, allows you to set custom display refresh rate and FPS in Nintendo Switch retail games.
+FPSLocker is an overlay for Nintendo Switch retail games. With SaltyNX, it can set a custom frame-rate target and display refresh rate.
 
 > [!NOTE]
-> The tool utilizes detection of the graphics API to manipulate FPS, and in special cases, it requires using patches made specifically for each game version to achieve more than 30 FPS. Overlay has a built-in option to download configs used to make patches. Repository storing those configs can be found [HERE](https://github.com/masagrator/FPSLocker-Warehouse)<br>
-Max supported YAML size is 32kB, though it can be expanded in the next updates.
+> FPS control depends on the graphics API used by the game. Some games require a patch for the exact game version to exceed 30 FPS. The overlay can check for and download patch configs from the [FPSLocker Warehouse](https://github.com/masagrator/FPSLocker-Warehouse). The maximum supported YAML file size is 32 kB.
 
 > [!WARNING]
-> IT IS NOT ADVISED TO USE 60 FPS CHEATS/MODS SIMULTANEOUSLY WITH THIS TOOL, EITHER YOU NEED A CHEAT OR FPSLOCKER, YOU DON'T NEED BOTH AT ONCE! THIS CAN CREATE COMPATIBILITY ISSUES LEADING TO CRASHES!
+> Do not use 60 FPS cheats or mods at the same time as FPSLocker. Running both can cause compatibility problems or crashes.
 
 # Requirements
 - [Atmosphere CFW](https://github.com/Atmosphere-NX/Atmosphere/releases)
 - [My fork of SaltyNX, version 2.1.0+](https://github.com/masagrator/SaltyNX/releases)
 - Tesla environment: [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay/releases)
-- Overclocking toolset (And don't expect to run games in docked mode at locked 60 FPS without ridiculously beefy clocks, no - 1963/998/2133 clocks are not beefy enough in most cases)
+- Overclocking toolset. Many games need higher clocks than 1963/998/2133 to sustain 60 FPS in docked mode.
 - [sys-dock](https://github.com/masagrator/sys-dock/releases) and read its [README](https://github.com/masagrator/sys-dock/blob/main/README.md) to unlock 120 Hz in OLEDs while docked + fix an issue with glitchy horizontal lines if you get them on any Switch while docked.
 
-How to set up everything: [HERE](https://gist.github.com/masagrator/65fcbd5ad09243399268d145aaab899b)
+Setup guide: [instructions for configuring the required components](https://gist.github.com/masagrator/65fcbd5ad09243399268d145aaab899b)
 
 # Usage
 
@@ -226,13 +225,13 @@ Claude was used to generate host tester and add support for Aarch32 in my fork o
 
 <!--RYAZHENKA-ECOSYSTEM-->
 
-## 🥛 Экосистема Ryazhenka
+## Экосистема Ryazhenka
 
 [![Ryazhenka CFW](https://img.shields.io/badge/Ryazhenka-CFW-c55a2b?style=for-the-badge&logo=nintendoswitch&logoColor=white)](https://github.com/Dimasick-git/Ryzhenka)
 [![экосистема все проекты](https://img.shields.io/badge/%D1%8D%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0-%D0%B2%D1%81%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B-3e6b48?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dimasick-git/Ryzhenka#-экосистема)
 [![Telegram сообщество](https://img.shields.io/badge/Telegram-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Ryazhenkacfw)
 
-**FPSLocker** — часть **Ryazhenka CFW**, раздел «🧩 Оверлеи и библиотека».
+**FPSLocker** — часть **Ryazhenka CFW**, раздел «Оверлеи и библиотека».
 
 - **Использует:** [libryazhahand-deko](https://github.com/Dimasick-git/libryazhahand-deko).
 - **Используется в:** [Ryazhenka](https://github.com/Dimasick-git/Ryzhenka).
