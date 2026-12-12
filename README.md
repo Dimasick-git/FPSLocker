@@ -1,4 +1,4 @@
-# FPSLocker 3.5.1
+# FPSLocker 3.5.2
 
 Форк Ryazhenka на основе FPSLocker 3.5.0. В этой версии используются libryazhahand-deko, компактный интерфейс и libnx с API HOS 23. Требуется [SaltyNX 2.1.0 или новее](https://github.com/masagrator/SaltyNX/releases); рекомендуется версия 2.1.1.
 
