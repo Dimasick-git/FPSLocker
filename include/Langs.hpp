@@ -185,6 +185,7 @@ namespace Lang {
         Id_DockedDisplaySync,
         Id_HandheldOnly,
         Id_60HzInHOMEMenu,
+        Id_GamePausedHint,
         
         Id_total_number
     };

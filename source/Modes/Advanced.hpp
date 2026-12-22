@@ -178,6 +178,7 @@ public:
 class AdvancedGui : public tsl::Gui {
 public:
 	bool exitPossible = true;
+	tsl::elm::CompactToggleListItem* m_pause = nullptr;
 	char progressBar[5];
     AdvancedGui() {
 		patchChar[0] = 0;
@@ -361,17 +362,15 @@ public:
 
 		list->addItem(new tsl::elm::CompactCategoryHeader(getStringID(Lang::Id_Misc), false));
 
-		auto *clickableListItem5 = new tsl::elm::CompactToggleListItem(getStringID(Lang::Id_HaltUnfocusedGame), forceSuspend_save);
-		clickableListItem5->setClickListener([this](u64 keys) {
-			if ((keys & HidNpadButton_A) && PluginRunning) {
-				forceSuspend_save = !forceSuspend_save;
-				(Shared -> forceSuspend) = forceSuspend_save;
-				saveSettings();
-				return true;
-			}
-			return false;
-		});
-		list->addItem(clickableListItem5);
+		// "Halt unfocused game" pauses the running game now through dmnt:cht (GamePause.hpp): the whole game stops, sound
+		// included, until the overlay hides or closes. The plugin's old halt-when-unfocused has no switch any more, so a
+		// saved "on" is turned off rather than left running out of reach.
+		if (forceSuspend_save) {
+			forceSuspend_save = false;
+			(Shared -> forceSuspend) = false;
+			saveSettings();
+		}
+		m_pause = GamePause::addItem(list, getStringID(Lang::Id_HaltUnfocusedGame));
 
 		frame->setContent(list);
 
@@ -379,6 +378,7 @@ public:
     }
 
 	virtual void update() override {
+		GamePause::sync(m_pause);
 		static uint8_t i = 10;
 
 		if (PluginRunning) {

@@ -177,7 +177,8 @@ namespace ZHTW {
 		"強制使用英文介面",
 		"底座模式螢幕同步",
 		"僅限手持模式",
-		"HOME 選單使用 60 Hz"
+		"HOME 選單使用 60 Hz",
+		"遊戲已暫停。關閉覆蓋層後繼續。"
 	};
 
 	const std::array teslaStrings = {

@@ -187,7 +187,8 @@ namespace GER {
 		"Erzwinge Englische Sprache",
 		"Dock-Displaysynchronisierung",
 		"Nur Handheld",
-		"60 Hz im Homemenü"
+		"60 Hz im Homemenü",
+		"Spiel pausiert. Es läuft weiter, sobald das Overlay schließt."
 	};
 
 	const std::array teslaStrings = {

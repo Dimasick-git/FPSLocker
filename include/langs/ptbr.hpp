@@ -186,7 +186,8 @@ namespace PTBR {
 		"Forçar língua Inglesa",
 		"Sincronização de Tela em Dock",
 		"Apenas no modo portátil",
-		"60 Hz no menu HOME"
+		"60 Hz no menu HOME",
+		"Jogo pausado. Ele continua quando o overlay fechar."
 	};
 
 	const std::array teslaStrings = {

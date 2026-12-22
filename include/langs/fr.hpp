@@ -188,7 +188,8 @@ namespace FRA {
 		"Forcer langue Anglais",
 		"Sync Écran Docké",
 		"Seulement en mode portable",
-		"HOME Menu à 60Hz"
+		"HOME Menu à 60Hz",
+		"Jeu en pause. Il reprend à la fermeture de l’overlay."
 	};
 
 	const std::array teslaStrings = {

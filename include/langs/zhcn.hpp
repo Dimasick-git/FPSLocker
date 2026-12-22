@@ -175,7 +175,8 @@ namespace ZHCN {
 		"强制使用英语作为显示语言",
 		"底座模式同步刷新率",
 		"仅掌机模式",
-		"限制HOME菜单到60Hz"
+		"限制HOME菜单到60Hz",
+		"游戏已暂停。关闭覆盖层后继续。"
 	};
 
 	const std::array teslaStrings = {

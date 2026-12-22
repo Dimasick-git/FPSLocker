@@ -10,6 +10,7 @@
 #include "SaltyNX.h"
 #include "Lock.hpp"
 #include "Utils.hpp"
+#include "GamePause.hpp"
 #include <cstdlib>
 #include "omm.h"
 
@@ -179,6 +180,7 @@ public:
 
 		if (oldSalty || !SaltySD) {
 			list->addItem(new tsl::elm::LiveDescription([]() -> std::string {
+                if (GamePause::active()) return getStringID(Lang::Id_GamePausedHint);
                 if (!SaltySD) return getStringID(Lang::Id_SaltyNXIsNotWorking);
                 if (!plugin) return getStringID(Lang::Id_CantDetectNXFPSPluginOnSdcard);
                 if (!check) return getStringID(Lang::Id_GameIsNotRunning);
@@ -253,6 +255,7 @@ public:
 		auto list = new tsl::elm::List();
 
 		list->addItem(new tsl::elm::LiveDescription([]() -> std::string {
+                if (GamePause::active()) return getStringID(Lang::Id_GamePausedHint);
                 if (!SaltySD) return getStringID(Lang::Id_SaltyNXIsNotWorking);
                 if (!plugin) return getStringID(Lang::Id_CantDetectNXFPSPluginOnSdcard);
                 if (!check) return getStringID(Lang::Id_GameIsNotRunning);
@@ -523,6 +526,7 @@ public:
 		auto list = new tsl::elm::List();
 
 		list->addItem(new tsl::elm::LiveDescription([this]() -> std::string {
+            if (GamePause::active()) return getStringID(Lang::Id_GamePausedHint);
             if (!SaltySD) return getStringID(Lang::Id_SaltyNXIsNotWorking);
             if (!plugin) return getStringID(Lang::Id_CantDetectNXFPSPluginOnSdcard);
             if (!check) {
@@ -866,6 +870,7 @@ public:
 	}  // Called at the start to initialize all services necessary for this Overlay
 
 	virtual void exitServices() override {
+		GamePause::resume();   // never leave the game frozen behind a closed overlay
 		leventSignal(&threadexit);
 		threadWaitForExit(&t1);
 		threadClose(&t1);
@@ -880,7 +885,9 @@ public:
 
 	virtual void onShow() override {}    // Called before overlay wants to change from invisible to visible state
 
-	virtual void onHide() override {}    // Called before overlay wants to change from visible to invisible state
+	virtual void onHide() override {    // Called before overlay wants to change from visible to invisible state
+		GamePause::resume();   // the game goes on when the overlay hides (combo, HOME)
+	}
 
 	virtual std::unique_ptr<tsl::Gui> loadInitialGui() override {
 		if (SaltySD && check && plugin) {

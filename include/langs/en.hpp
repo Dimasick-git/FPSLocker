@@ -184,7 +184,8 @@ namespace ENG {
 		"Force English language",
 		"Docked Display Sync",
 		"Handheld only",
-		"60 Hz in HOME Menu"
+		"60 Hz in HOME Menu",
+		"Game is paused. It resumes when the overlay closes."
 	};
 
 	const std::array teslaStrings = {
